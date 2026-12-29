@@ -1,65 +1,46 @@
 # Qantas Virtual
 
-Qantas Virtual is a standalone virtual-airline site. The offline edition is plain HTML, CSS, and vanilla JavaScript, so it does not require the React app, a database, or a hosted backend.
+Static website for Qantas Virtual. The app is three plain files with no build step, no backend and no dependencies.
 
-## Where the offline site is located
+## Files
 
-The main file is:
+- `index.html` — page shell that loads the stylesheet and the app.
+- `styles.css` — fonts, design tokens and the compiled Tailwind CSS.
+- `app.js` — the whole app: hash router, localStorage database, public pages, training, pilot portal and admin panel.
 
-- [`Testing/index.html`](Testing/index.html)
+## Run locally
 
-The `Testing/` folder on GitHub is available at:
-
-- <https://github.com/lllons/Qantas-Virtual/tree/main/Testing>
-
-The six saved route files in that folder are local launchers that open the matching section of `Testing/index.html`:
-
-| File ending | Opens |
-| --- | --- |
-| `8：31：58 AM.html` | Fleet |
-| `8：32：15 AM.html` | Live board |
-| `8：32：23 AM.html` | Events |
-| `8：32：30 AM.html` | Crew |
-| `8：32：39 AM.html` | Team |
-| `8：32：48 AM.html` | Home |
-
-## Quick start
-
-### Option 1: Open the file directly
-
-1. Clone or download the repository.
-2. Open the repository's `Testing/index.html` file in a web browser.
-3. Use the navigation buttons to move between Home, Routes, Fleet, Live, Events, Crew, Team, and Pilot Hub.
-
-No package installation is required for the offline site.
-
-From a terminal, the file can be opened with:
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
-# macOS
-open Testing/index.html
-
-# Linux
-xdg-open Testing/index.html
-
-# Windows PowerShell
-Start-Process Testing/index.html
-```
-
-### Option 2: Serve the folder locally
-
-A local web server is useful when testing it as a website:
-
-```bash
-cd Testing
 python3 -m http.server 8080
 ```
 
-Then visit <http://localhost:8080> in a browser. Stop the server with `Ctrl+C`.
+Then visit <http://localhost:8080>.
 
-## Offline behavior
+## Deploy on GitHub Pages
 
-- Navigation, route filtering, modals, bookings, event registrations, theme switching, and cancellation actions run in the browser.
-- Local bookings and registrations are stored in that browser's `localStorage`; they are not sent to a server.
-- Aviation photos are loaded from Unsplash when internet access is available. If the images cannot load, the built-in gradient artwork remains visible.
-- The site contains no dependency on the original hosted application.
+`.github/workflows/static.yml` publishes the repository root to GitHub Pages on every push to `main`.
+
+1. Open the repository on GitHub → **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow from the **Actions** tab).
+
+## Routes
+
+Hash routes work on GitHub Pages and from the local file system:
+
+`#/` home · `#/routes` · `#/book` · `#/fleet` · `#/live` · `#/events` · `#/crew` · `#/team` · `#/pilot-login` · `#/training` · `#/training/sector/:id` · `#/training/final-exam` · `#/pilot-portal` · `#/admin` · `#/hb`
+
+## Data and sign-in
+
+There is no server. Data lives in the browser's `localStorage` (`qv-db-v1`) and is seeded with the original live content on first load.
+
+On `#/pilot-login`, enter any email to sign in:
+
+- `harr4899@gmail.com` signs in as the administrator (full admin panel at `#/admin`).
+- Other emails sign in as student pilots. Approve them in **Admin → Student Access**, or sign in as admin.
+
+## Old code
+
+The previous React/Base44 source, configuration and saved snapshots are in [`OLD/`](OLD/).
